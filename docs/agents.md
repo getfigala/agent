@@ -13,6 +13,11 @@ and rollback. The servers are in the EU (Nuremberg). Every app gets `https://<pr
 You can do almost everything yourself. Four things need the user, and each one is a link you give them: a paid
 plan (own domain, an app that never sleeps, more than the free limits), connecting GitHub, claiming an app deployed before sign-in, and DNS records for their own domain.
 
+What you can tell the user, because the platform enforces it: the price is fixed, and on a paid plan reaching a limit
+never takes the app offline and there is no overage fee; you cannot spend their money (payments, plan changes, add-ons
+and cancelling are theirs, signed in to the dashboard); deleting asks for confirmation, and a deleted project can be
+restored for 7 days.
+
 ## 1. Set yourself up (do this first)
 
 1. **Check what you already have.** If you have tools from an MCP server named `figala`, skip to step 3.
@@ -93,8 +98,11 @@ describes services, databases and email; its schema is `https://figala.dev/schem
 ## 5. Before destructive actions
 
 Ask the user first, every time: `rollback`, scaling a service to 0, sleeping an environment, approving a preview from a
-fork. The CLI refuses these without `--yes` and exits with code 2 for an agent. Paying, changing the plan and deleting
-are not available to agents: the result gives the user a dashboard link.
+fork, and deleting a project, a service, a database or a file storage. The CLI refuses these without `--yes` and exits
+with code 2 for an agent; pass `--yes` only after the user said yes. A deleted project can be restored for 7 days
+(`figala projects restore`). Paying, changing a plan or add-ons, cancelling, and erasing a project at once are not
+possible with a token or over MCP: the answer is 403 (`auth.session_required` or `auth.token_not_allowed`), and you
+give the user the dashboard link.
 
 ## 6. If something fails
 
