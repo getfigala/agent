@@ -1,0 +1,12 @@
+{
+  "name": "figala",
+  "interface": { "displayName": "Figala" },
+  "plugins": [
+    {
+      "name": "figala",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

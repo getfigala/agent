@@ -1,0 +1,16 @@
+{
+  "name": "figala",
+  "displayName": "Figala",
+  "version": "0.1.0",
+  "description": "Deploy and manage apps on Figala, the European app platform: skills plus the Figala MCP server.",
+  "author": { "name": "Figala", "email": "support@figala.dev", "url": "https://figala.dev" },
+  "homepage": "https://figala.dev/docs/agents",
+  "repository": "https://github.com/getfigala/agent",
+  "license": "MIT",
+  "keywords": ["figala", "deploy", "paas", "hosting", "postgres", "eu"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://figala.dev/docs/agents",
+  "supportUrl": "https://figala.dev/support",
+  "privacyPolicyUrl": "https://figala.dev/privacy",
+  "termsOfServiceUrl": "https://figala.dev/terms"
+}

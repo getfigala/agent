@@ -1,0 +1,40 @@
+# Figala
+
+> Figala is a European app platform: it runs web apps, workers and cron jobs with Postgres (also MariaDB and Valkey), custom domains, transactional email, file storage, logs and rollback, on servers in the EU (Nuremberg). AI coding agents deploy and operate apps through the Figala MCP server or the figala CLI; the user only follows links (payment, GitHub, claim, DNS).
+
+## For AI agents
+
+- [Figala for AI agents](https://figala.dev/agents.md): setup per agent, sign-in, deploying an app with a database, operating it, destructive actions, errors.
+- [Signing in as an agent](https://figala.dev/auth.md): API tokens, device code, deploying before sign-in and the claim link, OAuth for the hosted MCP server.
+- [Agent Skills index](https://figala.dev/.well-known/agent-skills/index.json): the Figala skills (figala, figala-deploy, figala-claim, figala-debug, figala-postgres, figala-wordpress).
+
+## Docs
+
+Every page is also Markdown: add .md to the address, or send Accept: text/markdown.
+
+- [The whole documentation in one file](https://figala.dev/llms-full.txt)
+- [Deploy your first app](https://figala.dev/docs/index.md): with an agent or one command, before sign-in, then claim it.
+- [Connect your agent](https://figala.dev/docs/agents.md): the local and the hosted MCP server, the plugin, CI.
+- [Deploy before sign-in](https://figala.dev/docs/claim.md): the claim link and its rules.
+- [Frameworks](https://figala.dev/docs/frameworks.md): Next.js, Nuxt, React Router, Nitro, Astro.
+- [Databases](https://figala.dev/docs/databases.md): Postgres, MariaDB, Valkey; backups, point-in-time restore, tunnels.
+- [Variables and secrets](https://figala.dev/docs/variables.md): scopes, references, generated secrets.
+- [Custom domains](https://figala.dev/docs/domains.md): the records per DNS provider, the apex domain.
+- [App email](https://figala.dev/docs/email.md): SMTP, the sending domain, limits.
+- [File storage](https://figala.dev/docs/storage.md): S3-compatible buckets in the EU.
+- [Previews](https://figala.dev/docs/previews.md): an environment per pull request.
+- [Figala Sites](https://figala.dev/docs/sites.md): WordPress run by your AI agent.
+- [figala.toml reference](https://figala.dev/docs/figala-toml.md), [CLI reference](https://figala.dev/docs/cli.md), [API reference](https://figala.dev/docs/api.md), [MCP reference](https://figala.dev/docs/mcp.md)
+- [Error codes](https://figala.dev/docs/errors.md): every code, its meaning and the next step.
+- [Limits](https://figala.dev/docs/limits.md): the edge, the sandbox, builds, data, names.
+
+## Pricing
+
+- [Plans and limits](https://figala.dev/pricing.md): free (no card, at <name>.figala.app; an app sleeps after 15 minutes idle), Pro, Business per project; Studio and Agency with a shared pool; add-ons; VAT and currency rules.
+- [Plans as JSON](https://figala.dev/pricing.json): the same, machine-readable.
+
+## Reference
+
+- [figala.toml schema](https://figala.dev/schema/figala.json): services, databases, buckets, email, previews.
+- [Hosted MCP server](https://mcp.figala.dev/mcp): Streamable HTTP with OAuth; protected resource metadata at https://mcp.figala.dev/.well-known/oauth-protected-resource/mcp.
+- [figala CLI](https://www.npmjs.com/package/figala): `npx figala@latest <command> --json`; `figala mcp` is the local MCP server.

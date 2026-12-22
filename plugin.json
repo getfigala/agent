@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "figala",
+  "version": "0.1.0",
+  "description": "Deploy and manage apps on Figala, the European app platform: skills plus the Figala MCP server.",
+  "author": { "name": "Figala", "email": "support@figala.dev", "url": "https://figala.dev" },
+  "homepage": "https://figala.dev/docs/agents",
+  "repository": "https://github.com/getfigala/agent",
+  "license": "MIT",
+  "keywords": ["figala", "deploy", "paas", "hosting", "postgres", "eu"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/figala/SKILL.md",
+      "interface": {
+        "displayName": "Figala",
+        "shortDescription": "Deploy apps to Figala (EU)",
+        "longDescription": "Deploy a repository or template to Figala, add Postgres, set variables and domains, read logs and roll back. Figala runs in the EU.",
+        "developerName": "Figala",
+        "category": "Developer Tools",
+        "capabilities": ["Deploy apps", "Read logs", "Manage databases"],
+        "websiteURL": "https://figala.dev",
+        "supportURL": "https://figala.dev/support",
+        "privacyPolicyURL": "https://figala.dev/privacy",
+        "termsOfServiceURL": "https://figala.dev/terms",
+        "defaultPrompt": ["Deploy this app to Figala.", "Why did my last Figala deploy fail?"],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

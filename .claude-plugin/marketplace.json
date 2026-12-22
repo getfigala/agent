@@ -1,0 +1,13 @@
+{
+  "name": "figala",
+  "description": "Figala plugin for coding agents",
+  "owner": { "name": "Figala", "email": "support@figala.dev", "url": "https://figala.dev" },
+  "plugins": [
+    {
+      "name": "figala",
+      "source": "./",
+      "description": "Deploy and manage apps on Figala: skills plus the Figala MCP server.",
+      "category": "deployment"
+    }
+  ]
+}
