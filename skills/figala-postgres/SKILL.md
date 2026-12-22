@@ -1,6 +1,6 @@
 ---
 name: figala-postgres
-description: Add and use a database on Figala (Postgres, also MariaDB and Valkey): create it, connect the app through the DATABASE_URL reference, run migrations, query it read-only, open a local tunnel, and restore from backup to a point in time. Use when the user needs a database for a Figala app, asks about tables or data, a migration, a connection string, or a restore.
+description: "Add and use a database on Figala (Postgres, also MariaDB and Valkey): create it, connect the app through the DATABASE_URL reference, run migrations, query it read-only, open a local tunnel, and restore from backup to a point in time. Use when the user needs a database for a Figala app, asks about tables or data, a migration, a connection string, or a restore."
 license: MIT
 ---
 
