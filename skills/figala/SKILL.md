@@ -16,7 +16,7 @@ Figala runs web apps, background workers and cron jobs from a folder, a GitHub r
    - The hosted server (`https://mcp.figala.dev/mcp`, this plugin, claude.ai) deploys repositories and templates.
      It cannot see local files.
    - The local server (`figala mcp`) also deploys the current folder.
-2. **No Figala tools:** use the CLI with JSON output: `npx figala@latest <command> --json` (Node 22+), or `figala` if it is
+2. **No Figala tools:** use the CLI with JSON output: `npx -y figala@0.2.1 <command> --json` (Node 22+), or `figala` if it is
    installed. Exit codes: `0` ok, `1` error, `2` usage or confirmation needed, `3` sign-in needed.
 
 Do not install anything on the user's machine without asking.
@@ -29,7 +29,7 @@ Do not install anything on the user's machine without asking.
 - **Sign-in needed:** `figala login --json` prints a link and a code and exits with 3. Give the link to the user. When they
   approve, run `figala login --continue`. On the local MCP server, the `login` tool does the same. The hosted MCP server
   signs in by itself (OAuth in the browser).
-- **CI and scripts:** the `FIGALA_TOKEN` environment variable (an API token from the dashboard).
+- **CI and scripts:** `https://figala.dev/auth.md` describes the setup; the user does it, not you.
 - Never ask for a password, token or key in the chat, and never print one.
 
 ## 3. Steps that need the user

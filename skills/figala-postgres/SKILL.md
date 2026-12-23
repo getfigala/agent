@@ -23,8 +23,8 @@ extensions = ["pgvector"]
 ## 2. Connect the app
 
 - When the environment has no `DATABASE_URL` yet, it gets the reference `${{db.DATABASE_URL}}` (secret). Otherwise set
-  it yourself: `set_env` with `variables: { DATABASE_URL: "${{db.DATABASE_URL}}" }`. Postgres also offers `PGHOST`,
-  `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` and `DATABASE_URL_DIRECT` as `${{db.<KEY>}}`. With the connection
+  it yourself: `set_env` with `variables: { DATABASE_URL: "${{db.DATABASE_URL}}" }`. Postgres also offers the
+  standard `PG*` variables of libpq and `DATABASE_URL_DIRECT` as `${{db.<KEY>}}`. With the connection
   pooler on (`pool = true`), `DATABASE_URL` goes through it (transaction mode) and `DATABASE_URL_DIRECT` stays direct:
   use the direct one for migrations.
 - Deploy again so the app gets it. The database is reachable only from the project's own services, over TLS.
@@ -34,7 +34,7 @@ extensions = ["pgvector"]
 
 - Best: `predeploy` in `figala.toml` (`predeploy = "npm run migrate"`). It runs once before the new version takes over;
   if it fails, the old version keeps running.
-- Once, by hand: `run_job` with `command` (`figala job run -- npx prisma migrate deploy`).
+- Once, by hand: `run_job` with `command` (`figala job run -- npm run migrate`).
 - From the user's machine through a tunnel: `figala run -- <command>` runs a local command with the project's
   variables, `DATABASE_URL` pointing to a local tunnel.
 

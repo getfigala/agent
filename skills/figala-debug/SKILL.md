@@ -17,7 +17,7 @@ A failed deployment never replaces the running version: the previous one keeps s
 
 With a connected GitHub repository the failure is also a red commit status (`Figala: <project>/<service>`). If the user
 wants an agent to open a pull request with the fix whenever a push fails to deploy, the ready GitHub Actions workflow is at
-https://figala.dev/docs/fix-failed-deploys (it needs their own agent API key and a `read` token).
+https://figala.dev/docs/fix-failed-deploys (the user sets it up; the page lists what it needs).
 
 | `failure.code` | Usual cause | Fix |
 |---|---|---|

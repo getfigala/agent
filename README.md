@@ -1,6 +1,13 @@
 # Figala plugin for coding agents
 
-This repository packages the Figala agent integration for Claude Code, OpenAI Codex, Cursor and GitHub Copilot from one source. It contains Agent Skills that teach an agent how to deploy and operate an app on Figala, and the configuration of the hosted Figala MCP server at https://mcp.figala.dev/mcp. The MCP server signs in with OAuth in the browser; no key is stored in this repository. The plugin sends nothing anywhere by itself: network traffic happens only when the agent calls a Figala MCP tool. Code that exists only in a local folder is deployed with the Figala CLI (`npx figala deploy`), which the skills explain.
+This repository packages the Figala agent integration for Claude Code, OpenAI Codex, Cursor and GitHub Copilot from one source. It contains Agent Skills that teach an agent how to deploy and operate an app on Figala, and the configuration of the hosted Figala MCP server at https://mcp.figala.dev/mcp. The MCP server signs in with OAuth in the browser; no key is stored in this repository, and the plugin reads no credential from your machine.
+
+## What it runs and where data goes
+
+- The plugin contains text only: skills, manifests and one icon. It has no hooks, scripts or background processes.
+- Network traffic happens only when the agent calls a tool of the Figala MCP server. The calls go only to `mcp.figala.dev`, operated by Figala Tech Ltd (servers in the EU).
+- Code that exists only in a local folder cannot reach the hosted server. For that the skills describe the Figala CLI (the npm package `figala`, source: https://github.com/getfigala/cli). The agent asks you before it installs or runs it, and it uploads the folder to Figala without `.env` files, `.git` and `node_modules`.
+- What Figala stores and for how long: https://figala.dev/legal/privacy
 
 ## Skills
 

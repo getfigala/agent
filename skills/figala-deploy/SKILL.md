@@ -16,7 +16,7 @@ First read the `figala` skill (the way in and sign-in). Tool names below are MCP
 | in a GitHub repository | `connect_git` with `repo: "owner/name"` and `branch` (`figala git connect owner/name`), then `deploy` with `repo: true` |
 | not written yet, or a ready app (Umami, n8n, Ghost and others) | `list_templates`; a `direct` template: `deploy` with `template` (`figala templates deploy <id>`), it deploys into the project at once; a `repository` template: also `repo_name` (`figala templates deploy <id> --repo <name>`). Tell the user the template's `notes` (first sign-in, licence limits). A `starts_private` template (its first visitor becomes the admin) is private to the organization until setup: when it is live, the user opens the address, signs in with Figala and finishes the setup; only then `set_protection` with `none` (`figala protection off`) |
 
-- The hosted MCP server cannot see local files. For a folder, use the CLI: `npx figala@latest deploy --json`.
+- The hosted MCP server cannot see local files. For a folder, use the CLI: `npx -y figala@0.2.1 deploy --json`.
 - If Figala Deploy cannot see the repository, the result has `github_connect_url`: give it to the user, then call
   `connect_git` again.
 - A push to the connected branch deploys by itself. A pull request gets a preview at its own address.
@@ -73,8 +73,8 @@ Never put secrets in `figala.toml`: set them with `set_env` (secret by default).
 
 - `mail_setup` with `enabled: true`: services get `SMTP_URL`. To send from the user's domain, pass `domain`: the result
   has three CNAME records for the user. `mail_dns_status` shows progress. Transactional email only, no mailboxes.
-- `add_bucket` with `name`: the services get `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`
-  (EU storage). Redeploy after.
+- `add_bucket` with `name`: the services get the `S3_*` variables of an S3-compatible store in the EU (`get_env` lists
+  their names). Redeploy after.
 
 ## 7. Report to the user
 

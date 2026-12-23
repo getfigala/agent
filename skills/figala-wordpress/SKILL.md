@@ -23,9 +23,9 @@ First read the `figala` skill (the way in and sign-in). Tool names are MCP tools
 
 - `args` are the words after `wp`: `["post","list","--post_type=page","--format=json"]`. The call runs a one-off job
   (10-40 s) with the site's database and files and returns the output; if it is still running, call again with `job_id`.
-- Every WP-CLI command works, plugins' own commands too (`wp redis`, `wp wc`, …), except `eval`, `eval-file`, `shell`,
-  `db`, `config`, `cli`, `package`, `server`, the `--exec` and `--require` flags, password hashes and session tokens. The
-  site's database password and keys are Figala's; they never come back.
+- Every WP-CLI command works, plugins' own commands too (`wp redis`, `wp wc`, …), except the ones that run custom PHP or
+  open a console, and the `db`, `config`, `cli`, `package` and `server` groups; the error names the refused command. The
+  site's database access belongs to Figala and never comes back.
 - Prefer `--format=json` for lists, and `--porcelain` when you only need the new id.
 - `search-replace` first with `--dry-run`, then without it.
 
@@ -51,7 +51,8 @@ First read the `figala` skill (the way in and sign-in). Tool names are MCP tools
 - From the wordpress.org directory by slug: `["plugin","install","<slug>","--activate"]`. The tool checks the directory
   first: a closed plugin is refused, one that has not been updated for two years comes back with a warning (suggest a
   maintained alternative).
-- From a URL or ZIP: the tool asks the user to confirm (its code runs with full access). Do not do it without asking.
+- One that is not in the directory (a ZIP file): the tool asks the user to confirm, because it gets full access to the
+  site. Do not do it without asking.
 - Plugins and themes update themselves (minor core updates too). The file editor in the admin is off.
 
 ## 5. Speed: the edge cache
