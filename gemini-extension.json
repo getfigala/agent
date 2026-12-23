@@ -1,0 +1,10 @@
+{
+  "name": "figala",
+  "version": "0.1.1",
+  "description": "Deploy and manage apps on Figala, the European app platform: skills plus the Figala MCP server.",
+  "mcpServers": {
+    "figala": {
+      "httpUrl": "https://mcp.figala.dev/mcp"
+    }
+  }
+}
