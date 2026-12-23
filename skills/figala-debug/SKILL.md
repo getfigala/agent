@@ -23,7 +23,7 @@ https://figala.dev/docs/fix-failed-deploys (the user sets it up; the page lists 
 |---|---|---|
 | `build.step_failed` | the build command or dependency installation failed | read the build log; fix `package.json`, the lockfile or `build` in `figala.toml` |
 | `build.oom`, `build.timeout` | the build needs more memory or time than the plan allows | lighter build, or a larger plan |
-| `build.variables_unresolved`, `deploy.variables_unresolved` | a `${{…}}` reference points to something that does not exist | `get_env`; create the database or fix the reference |
+| `build.variables_unresolved`, `deploy.variables_unresolved` | a variable refers to a database, bucket or service that does not exist | `get_env`; create it, or fix the name in the reference |
 | `deploy.crash_loop` | the app exits right after start | runtime log: missing module, wrong `start` command, a missing variable |
 | `deploy.health_timeout` | the app does not answer on its port | listen on `PORT` and `0.0.0.0`; check `health` in `figala.toml` |
 | `deploy.oom` | the app uses more memory than its size | fix the leak, or a larger `size` |
