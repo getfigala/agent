@@ -17,7 +17,8 @@ open it. Without a claim it is deleted after one hour.
 - Wait with `deployment_status` (`wait_seconds: 50`) until `live`.
 
 Limits before sign-in: a small app and a small Postgres database, no custom domain, no email, a daily limit per network
-address. Sign in for more (`figala login`).
+address. Sign in for more (`figala login`). A `figala.toml` applies within the same limits from CLI 0.3.0 (one service,
+one Postgres, variables); `config.warnings` in the result lists what waits for the sign-in. Tell the user about those.
 
 ## 2. Hand it over
 

@@ -1,7 +1,7 @@
 {
   "name": "figala",
   "displayName": "Figala",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Deploy and manage apps on Figala, the European app platform: skills plus the Figala MCP server.",
   "author": { "name": "Figala", "email": "support@figala.dev", "url": "https://figala.dev" },
   "homepage": "https://figala.dev/docs/agents",

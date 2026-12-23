@@ -31,7 +31,7 @@ The app must listen on the `PORT` environment variable, on `0.0.0.0` (not `local
 
 ## 3. figala.toml (optional)
 
-Put it in the repository root. Without it, Figala detects the build (Railpack) or uses the `Dockerfile`. Check it with
+Put it in the repository root. Without it, Figala uses the `Dockerfile` in the root, or detects the build (Railpack). Check it with
 `validate_config` before deploying.
 
 ```toml
@@ -55,6 +55,9 @@ smtp = true                  # services get SMTP_URL
 ```
 
 Never put secrets in `figala.toml`: set them with `set_env` (secret by default).
+
+The project has a `docker-compose.yml`: do not translate it by hand. `validate_config` with `compose` (the file's text)
+returns the matching `figala.toml`, `notes` to tell the user, and `set_after`: the variables to set after the first deploy.
 
 ## 4. Variables
 
