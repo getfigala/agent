@@ -16,7 +16,7 @@ Figala runs web apps, background workers and cron jobs from a folder, a GitHub r
    - The hosted server (`https://mcp.figala.dev/mcp`, this plugin, claude.ai) deploys repositories and templates.
      It cannot see local files.
    - The local server (`figala mcp`) also deploys the current folder.
-2. **No Figala tools:** use the CLI with JSON output: `npx -y figala@0.2.1 <command> --json` (Node 22+), or `figala` if it is
+2. **No Figala tools:** use the CLI with JSON output: `npx -y figala@0.3.0 <command> --json` (Node 22+), or `figala` if it is
    installed. Exit codes: `0` ok, `1` error, `2` usage or confirmation needed, `3` sign-in needed.
 
 Do not install anything on the user's machine without asking.
