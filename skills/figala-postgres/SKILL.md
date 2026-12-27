@@ -53,5 +53,5 @@ extensions = ["pgvector"]
 
 ## 6. Limits
 
-The plan sets the size (memory, storage) and the engines: the free plan has Postgres only (256 MB, 500 MB of data, it sleeps with the app, a daily backup kept 3 days); Pro, Studio and Agency also MariaDB
-and Valkey; Business runs Postgres on two machines. `https://figala.dev/pricing.md` lists them.
+The plan sets the size (memory, storage) and the engines: the free plan has Postgres only (256 MB, 500 MB of data, it sleeps with the app, a daily backup kept 3 days); Pro and Business also MariaDB
+and Valkey (on Business the databases share the memory and storage of the organization). `https://figala.dev/pricing.md` lists them.

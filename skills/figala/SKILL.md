@@ -62,6 +62,7 @@ Each of these is a link in the result. Give it to the user unchanged, and do not
 | understand a failed deployment, read logs, roll back | `figala-debug` |
 | add or query a database, migrations, backups | `figala-postgres` |
 | build or look after a WordPress site (Figala Sites) | `figala-wordpress` |
+| work for clients as an agency: client room, proposals, contracts, launch, reports | `figala-agency` |
 
 ## Reference
 

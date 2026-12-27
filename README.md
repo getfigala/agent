@@ -16,6 +16,7 @@ This repository packages the Figala agent integration for Claude Code, OpenAI Co
 | `figala` | the way in (MCP or CLI), signing in as an agent, the steps that need the user, the rules |
 | `figala-deploy` | deploying a folder, a repository or a template; `figala.toml`, variables, domains, email, storage |
 | `figala-claim` | deploying before the user has an account, and handing the app over with a claim link |
+| `figala-agency` | Figala for Agencies: clients, versions for review, proposals and contracts, the launch, monthly reports |
 | `figala-debug` | failed deployments, logs, one-off commands, rollback |
 | `figala-postgres` | databases: creating, connecting, migrations, read-only queries, tunnels, point-in-time restore |
 | `figala-wordpress` | Figala Sites: a WordPress site built and run with WP-CLI, plugins, the edge cache, email, limits |
