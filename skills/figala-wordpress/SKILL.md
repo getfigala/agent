@@ -1,23 +1,24 @@
 ---
 name: figala-wordpress
-description: Build and run a WordPress site on Figala Sites (hosting for WordPress) with the wordpress MCP tool (WP-CLI in the site's container) or `figala wp`. Covers starting the site from the wordpress template, the first setup, content, menus, plugins and themes, options, users, search-replace, export, the edge cache and its purge, email, updates and the limits. Use when the user asks to create, change or look after a WordPress site on Figala.
+description: Build and run a WordPress site on Figala Sites (hosting for WordPress) with the wordpress tool of the Figala MCP server (WP-CLI in the site's own container). Covers starting the site from the wordpress template, the first setup, content, menus, plugins and themes, options, users, search-replace, export, the edge cache and its purge, email, updates and the limits. Use when the user asks to create, change or look after a WordPress site on Figala.
 license: MIT
 ---
 
 # WordPress on Figala Sites
 
-First read the `figala` skill (the way in and sign-in). Tool names are MCP tools; the CLI command is in brackets.
+First read the `figala` skill (sign-in, the steps that need the user, the rules). The names below are tools of the Figala
+MCP server. "Plugin" here always means a WordPress plugin on the user's site.
 
 ## 1. Start the site
 
-- `deploy` with `template: "wordpress"` into a Pro project (`figala templates deploy wordpress --project <p>`). It deploys
+- `deploy` with `template: "wordpress"` into a Pro project. It deploys
   WordPress with MariaDB, a 4 GB volume, a real cron, email and the edge cache. It goes live in 1-2 minutes.
 - The site starts **private**: only members of the organization can open it, after Figala sign-in, because the first
-  visitor of a fresh WordPress becomes its admin. Finish the setup, then make it public with `set_protection` `none`
-  (`figala protection off`).
+  visitor of a fresh WordPress becomes its admin. Finish the setup, ask the user, then make it public with
+  `set_protection` `none`.
 - The setup without a browser: `wordpress` with
   `["core","install","--url=https://<address>","--title=<title>","--admin_user=<user>","--admin_email=<email>","--skip-email"]`;
-  WP-CLI prints a generated password once: give it to the user, do not keep it.
+  WP-CLI prints a generated password once. This is the only password you pass on: the user changes it after the first sign-in.
 
 ## 2. The wordpress tool
 
