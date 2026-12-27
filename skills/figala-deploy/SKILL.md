@@ -32,7 +32,7 @@ MCP server.
 `deploy` returns `deployment_id` at once. Call `deployment_status` with `deployment_id` and `wait_seconds: 50` until the
 status is `live`, or `failed` (then use the `figala-debug` skill). `project_status` shows every address.
 
-The app must listen on the `PORT` environment variable, on `0.0.0.0` (not `localhost`).
+The app must listen on the `PORT` environment variable, on all network interfaces (`0.0.0.0`).
 
 ## 3. figala.toml (optional)
 
@@ -43,25 +43,29 @@ Put it in the repository root. Without it, Figala uses the `Dockerfile` in the r
 project = "shop"
 
 [services.web]
-type = "web"                    # web | worker | cron | static | image
-start = "node server.js"        # optional
-health = "/healthz"             # optional; without it a TCP check on the port
-predeploy = "npm run migrate"   # runs once before the switch; on failure the old version stays
-
-[services.web.env]
-NODE_ENV = "production"
-DATABASE_URL = "${{db.DATABASE_URL}}"   # the project's own database below; Figala fills it in on its servers
+type = "web"
 
 [databases.db]
-engine = "postgres"             # postgres | mariadb | valkey
+engine = "postgres"
 
 [mail]
-smtp = true                     # services get SMTP_URL
+smtp = true
 ```
+
+| Key | Meaning |
+|---|---|
+| `type` | `web`, `worker`, `cron`, `static` or `image` |
+| `start` | the start command, when the detected one is not right |
+| `health` | the path of a health check; without it Figala checks that the port answers |
+| `predeploy` | a command that runs once before the switch, for example the migration; if it fails, the old version stays |
+| `engine` | `postgres`, `mariadb` or `valkey` |
+| `smtp` | the services get `SMTP_URL` |
+
+The app gets `DATABASE_URL` for the database by itself. Values that are not secret can go into the `env` table of the service.
 
 Never put secrets in `figala.toml`: set them with `set_env`.
 
-If the project has a `docker-compose.yml`, do not translate it by hand. `validate_config` with `compose` (the file's text)
+If the project has a Compose file, do not translate it by hand. `validate_config` with `compose` (the file's text)
 returns the matching `figala.toml`, `notes` to tell the user, and `set_after`: the variables to set after the first deploy.
 
 ## 4. Variables

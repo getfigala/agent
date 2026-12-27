@@ -16,9 +16,8 @@ MCP server. "Plugin" here always means a WordPress plugin on the user's site.
 - The site starts **private**: only members of the organization can open it, after Figala sign-in, because the first
   visitor of a fresh WordPress becomes its admin. Finish the setup, ask the user, then make it public with
   `set_protection` `none`.
-- The setup without a browser: `wordpress` with
-  `["core","install","--url=https://<address>","--title=<title>","--admin_user=<user>","--admin_email=<email>","--skip-email"]`;
-  WP-CLI prints a generated password once. This is the only password you pass on: the user changes it after the first sign-in.
+- The setup without a browser: `wordpress` with WP-CLI's first-setup command of the `core` group, with the address, the title, the
+  admin's user name and email, and without sending the email. WP-CLI prints a generated password once. This is the only password you pass on: the user changes it after the first sign-in.
 
 ## 2. The wordpress tool
 
@@ -49,7 +48,7 @@ MCP server. "Plugin" here always means a WordPress plugin on the user's site.
 
 ## 4. Plugins and themes
 
-- From the wordpress.org directory by slug: `["plugin","install","<slug>","--activate"]`. The tool checks the directory
+- From the wordpress.org directory: add it by its slug with WP-CLI and activate it in the same call. The tool checks the directory
   first: a closed plugin is refused, one that has not been updated for two years comes back with a warning (suggest a
   maintained alternative).
 - One that is not in the directory (a ZIP file): the tool asks the user to confirm, because it gets full access to the
@@ -66,7 +65,7 @@ MCP server. "Plugin" here always means a WordPress plugin on the user's site.
 - An object cache (Valkey + Redis Object Cache) made a small site slower on Figala (measured: 147 → 194 ms). Only for a
   large site with many plugins, and only if a measurement before and after shows it helps: add a `cache` worker with the
   `valkey/valkey` image and port 6379 to figala.toml, `WP_REDIS_HOST` = `cache` in `WORDPRESS_CONFIG_EXTRA`, then
-  `["plugin","install","redis-cache","--activate"]` and `["redis","enable"]`.
+  add and activate the plugin `redis-cache`, and call `["redis","enable"]`.
 
 ## 6. Email
 
@@ -76,7 +75,7 @@ MCP server. "Plugin" here always means a WordPress plugin on the user's site.
 ## 7. Limits
 
 - One upload request: at most 100 MB; a request: at most 125 s.
-- Password guessing on `wp-login.php` is slowed at the edge (more than 5 tries in 10 s from one address are blocked
+- Password guessing on the login page is slowed at the edge (more than 5 tries in 10 s from one address are blocked
   for 10 s).
 - Backups: the database daily, the volume hourly (`database_status`).
 

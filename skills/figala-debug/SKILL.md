@@ -19,11 +19,11 @@ the fix deploys again.
 
 | `failure.code` | Usual cause | Fix |
 |---|---|---|
-| `build.step_failed` | the build command or dependency installation failed | read the build log; fix `package.json`, the lockfile or `build` in `figala.toml` |
+| `build.step_failed` | the build command failed, or a dependency could not be fetched | read the build log; fix the dependency list, the lockfile or `build` in `figala.toml` |
 | `build.oom`, `build.timeout` | the build needs more memory or time than the plan allows | lighter build, or a larger plan |
 | `build.variables_unresolved`, `deploy.variables_unresolved` | a variable refers to a database, bucket or service that does not exist | `get_env`; create it, or fix the name in the reference |
 | `deploy.crash_loop` | the app exits right after start | runtime log: missing module, wrong `start` command, a missing variable |
-| `deploy.health_timeout` | the app does not answer on its port | listen on `PORT` and `0.0.0.0`; check `health` in `figala.toml` |
+| `deploy.health_timeout` | the app does not answer on its port | listen on `PORT`, on all network interfaces (`0.0.0.0`); check `health` in `figala.toml` |
 | `deploy.oom` | the app uses more memory than its size | fix the leak, or a larger `size` |
 | `deploy.predeploy_failed`, `deploy.predeploy_timeout` | the `predeploy` command (migration) failed | run it by hand with `run_job` and read the output |
 | `deploy.cron_invalid` | a cron service without a valid `schedule` or `command` | five-field UTC schedule and a `command` |
