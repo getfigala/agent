@@ -24,7 +24,7 @@ register at agencies.figala.dev. It is free and needs no card.
 
 `agency_overview` lists it, most important first: failed payments and deployments, documents to sign, requests, comments,
 versions with changes asked for, new leads, reports to approve. Its views: `tasks`, `reports`, `forms`, `files`, `timeline`, `connections`,
-`settings`, and `revenue` (only for owners and admins).
+and `revenue` (only for owners and admins).
 
 ## 3. A new client, from the first message to the contract
 

@@ -10,9 +10,9 @@ Deploy and run apps on [Figala](https://figala.dev), a European app platform wit
 
 ## What it runs and where data goes
 
-- The plugin is made of skills and manifests in plain text. It has no hooks, no scripts and no background process. Nothing from it runs on your computer, and the skills do not load instructions from the internet.
+- The plugin is made of skills and manifests in plain text. Nothing from it runs on your computer, and the skills do not load instructions from the internet.
 - The agent works on Figala with the tools of one server, `mcp.figala.dev`, operated by Figala Tech Ltd. The server receives what the agent passes to a tool: for example a project name, a repository name, a `figala.toml`, a variable you asked it to set, or a database query.
-- You sign in with OAuth on `figala.dev` in the browser, and choose the organization and the access level (`read`, `deploy` or `admin`). The plugin reads no password, token or key from your computer, and no key is stored in this repository.
+- You sign in with OAuth on `figala.dev` in the browser, and choose the organization and the access level (`read`, `deploy` or `admin`). The plugin reads nothing from your computer, and this repository holds no sign-in data.
 - The server cannot see the files on your computer. It deploys GitHub repositories you connect, templates and public container images.
 - Paying, changing the plan and deleting are not possible through the plugin. You do those in the Figala dashboard.
 - What Figala stores and for how long: https://figala.dev/legal/privacy

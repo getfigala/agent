@@ -23,9 +23,8 @@ MCP server. "Plugin" here always means a WordPress plugin on the user's site.
 
 - `args` are the words after `wp`: `["post","list","--post_type=page","--format=json"]`. The call runs a one-off job
   (10-40 s) with the site's database and files and returns the output; if it is still running, call again with `job_id`.
-- Every WP-CLI command works, plugins' own commands too (`wp redis`, `wp wc`, …), except the ones that run custom PHP or
-  open a console, and the `db`, `config`, `cli`, `package` and `server` groups; the error names the refused command. The
-  site's database access belongs to Figala and never comes back.
+- Most WP-CLI commands work, plugins' own commands too (`wp redis`, `wp wc`, …). The ones that run custom PHP or reach the
+  server or the database directly are refused; the error names the refused command.
 - Prefer `--format=json` for lists, and `--porcelain` when you only need the new id.
 - `search-replace` first with `--dry-run`, then without it.
 
@@ -63,9 +62,7 @@ MCP server. "Plugin" here always means a WordPress plugin on the user's site.
   approved comment) the site purges its own cache: the change is visible within about half a minute. Nothing to do.
 - A dynamic page served by WordPress takes about 0.1-0.3 s; keep heavy page builders and many plugins in mind.
 - An object cache (Valkey + Redis Object Cache) made a small site slower on Figala (measured: 147 → 194 ms). Only for a
-  large site with many plugins, and only if a measurement before and after shows it helps: add a `cache` worker with the
-  `valkey/valkey` image and port 6379 to figala.toml, `WP_REDIS_HOST` = `cache` in `WORDPRESS_CONFIG_EXTRA`, then
-  add and activate the plugin `redis-cache`, and call `["redis","enable"]`.
+  large site with many plugins, and only if a measurement before and after shows it helps.
 
 ## 6. Email
 

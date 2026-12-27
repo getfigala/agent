@@ -44,7 +44,8 @@ extensions = ["pgvector"]
 
 - Postgres is backed up continuously to EU storage; `database_status` shows the earliest restorable time.
 - `restore_database` with `target_time` (RFC 3339) restores into a **new** database; the current one keeps running.
-- When the restore is ready, the user checks it and swaps it in, in the dashboard. Swapping is the user's decision and has
+- When the restore is ready, look at the copy before the swap: `query_database` with its `restore_id` (read-only), for
+  example a row count and the newest row. Tell the user what you saw; the user swaps it in, in the dashboard. Swapping is the user's decision and has
   no tool. `restore_database` needs the `admin` access level.
 
 ## 6. Limits

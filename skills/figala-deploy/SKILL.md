@@ -1,6 +1,6 @@
 ---
 name: figala-deploy
-description: Deploy an app to Figala from a GitHub repository, a template or a container image, then set variables, a custom domain, email and file storage, and check that it is live. Covers figala.toml and the tools create_project, add_service, connect_git, deploy, set_env, add_domain, mail_setup and add_bucket. Use when the user asks to deploy, publish, host or ship an app on Figala, or to change its configuration.
+description: Deploy an app to Figala from a GitHub repository, a template or a container image, then set variables, a custom domain, email and file storage, and check that it is live. Covers figala.toml and the tools create_project, add_service, connect_git, deploy, set_env, add_domain, mail_setup and add_bucket. Use when the user asks to deploy, publish, host or ship an app on Figala, or to change how it runs.
 license: MIT
 ---
 
@@ -32,12 +32,13 @@ MCP server.
 `deploy` returns `deployment_id` at once. Call `deployment_status` with `deployment_id` and `wait_seconds: 50` until the
 status is `live`, or `failed` (then use the `figala-debug` skill). `project_status` shows every address.
 
-The app must listen on the `PORT` environment variable, on all network interfaces (`0.0.0.0`).
+The app must listen on the port given in `PORT`, on all network interfaces (`0.0.0.0`).
 
 ## 3. figala.toml (optional)
 
-Put it in the repository root. Without it, Figala uses the `Dockerfile` in the root, or detects the build. Check it with
-`validate_config` before deploying; it reports every error with its line.
+A file in the repository root that describes the project. Without it, Figala uses the project's own container build
+file if there is one, or detects how to build and start the app. The server has a tool that checks the text before deploying
+and reports every error with its line.
 
 ```toml
 project = "shop"
@@ -47,46 +48,40 @@ type = "web"
 
 [databases.db]
 engine = "postgres"
-
-[mail]
-smtp = true
 ```
 
-| Key | Meaning |
+| Field | Meaning |
 |---|---|
 | `type` | `web`, `worker`, `cron`, `static` or `image` |
 | `start` | the start command, when the detected one is not right |
 | `health` | the path of a health check; without it Figala checks that the port answers |
 | `predeploy` | a command that runs once before the switch, for example the migration; if it fails, the old version stays |
 | `engine` | `postgres`, `mariadb` or `valkey` |
-| `smtp` | the services get `SMTP_URL` |
 
-The app gets `DATABASE_URL` for the database by itself. Values that are not secret can go into the `env` table of the service.
+The app gets `DATABASE_URL` for the database by itself. Secret values do not belong in this file: use `set_env`.
 
-Never put secrets in `figala.toml`: set them with `set_env`.
-
-If the project has a Compose file, do not translate it by hand. `validate_config` with `compose` (the file's text)
-returns the matching `figala.toml`, `notes` to tell the user, and `set_after`: the variables to set after the first deploy.
+For a project made of several containers, do not write the file by hand: the same tool converts it. Its result has `notes` to
+tell the user, and `set_after`: the variables to set after the first deploy.
 
 ## 4. Variables
 
-- `set_env` with `variables: { KEY: "value" }`; secret by default. `plain: true` for values that are not secret,
-  `build: true` for values needed at build time. The result says `requires: "redeploy"` or `"rebuild"`: deploy again so the
-  app gets them (`deploy` with `redeploy: true`, or with `repo: true` for a rebuild).
-- `get_env` lists the names; secret values come back as `null`.
+- `set_env` with `variables`; secret by default. `plain: true` for values that are not secret, `build: true` for values needed
+  at build time. The result says `requires: "redeploy"` or `"rebuild"`: deploy again so the app gets them (`deploy` with
+  `redeploy: true`, or with `repo: true` for a rebuild).
+- `get_env` lists the names; secret values never come back.
 
 ## 5. Custom domain
 
 1. `add_domain` with `hostname`. The result has `records`: give them to the user for their DNS provider.
-2. After the user has set them, call `domain_status` with `check: true` until `status` is `active` (the certificate follows).
-3. An apex domain (`example.com`) needs `apex_mode`: `cloudflare`, `redirect` or `serve` (the result explains them).
+2. After the user has set them, call `domain_status` with `check: true` until `status` is `active`. HTTPS follows by itself.
+3. A domain without a subdomain needs `apex_mode`: `cloudflare`, `redirect` or `serve` (the result explains them).
 
 ## 6. Email and storage
 
-- `mail_setup` with `enabled: true`: the services get `SMTP_URL`. To send from the user's domain, pass `domain`: the result
-  has three CNAME records for the user, and `mail_dns_status` shows the progress. App email only, no mailboxes.
-- `add_bucket` with `name`: the services get the `S3_*` variables of an S3-compatible store in the EU (`get_env` lists
-  their names). Redeploy after it.
+- `mail_setup` with `enabled: true` gives the services a variable for sending. To send from the user's domain, pass `domain`:
+  the result has three CNAME records for the user, and `mail_dns_status` shows the progress. App email only, no mailboxes.
+- `add_bucket` with `name` gives the services the variables of a file store in the EU.
+- `get_env` lists the names of the new variables. Redeploy so the app gets them.
 
 ## 7. Report to the user
 

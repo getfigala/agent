@@ -10,7 +10,7 @@ license: MIT
 
 1. `deployment_status` with the `deployment_id`: `failed` comes with `failure.code`.
 2. `explain_failure` with the same `deployment_id`: the cause, the evidence lines from the log, and the suggested fix.
-3. Fix the code or the configuration, deploy again, and wait with `deployment_status` (`wait_seconds: 50`).
+3. Fix the cause, deploy again, and wait with `deployment_status` (`wait_seconds: 50`).
 
 A failed deployment never replaces the running version: the previous one keeps serving.
 
